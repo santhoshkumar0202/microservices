@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="VcsDirectoryMappings">
+    <mapping directory="$PROJECT_DIR$/v1-springboot-config/accounts" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/v1-springboot-config/cards" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/v1-springboot-config/loans" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/v1-springboot/accounts" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/v1-springboot/cards" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/v1-springboot/loans" vcs="Git" />
+  </component>
+</project>

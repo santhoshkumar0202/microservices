@@ -1,0 +1,41 @@
+services:
+  network-deploy-service:
+    networks:
+      - santhoshbytes
+
+
+  microservice-base-config:
+    extends:
+      service:  network-deploy-service
+
+    deploy:
+      resources:
+        limits:
+          memory: 700m
+
+    environment:
+
+
+  microservice-configserver-config:
+    extends: microservice-base-config
+
+    depends_on:
+      configserver:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: default
+      SPRING_CONFIG_IMPORT: configserver:http://configserver:8071/
+
+
+
+
+  microservice-eurekaserver-config:
+    extends: microservice-base-config
+
+    depends_on:
+      eurekaserver:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: default
+      SPRING_CONFIG_IMPORT: configserver:http://configserver:8071/
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eurekaserver:8070/eureka/
